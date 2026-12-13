@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Dashboard</h2>
+<div class="card">
+<p>Jumlah jenis barang: <b>{{ stat.n }}</b></p>
+<p>Total stok: <b>{{ stat.s }}</b></p>
+<p>Nilai persediaan: <b>Rp {{ "{:,}".format(stat.v) }}</b></p></div>
+<div class="card"><h3>Stok menipis (&le; 5)</h3>
+{% if menipis %}<table><tr><th>Kode</th><th>Nama</th><th>Stok</th></tr>
+{% for b in menipis %}<tr><td>{{ b.kode }}</td><td>{{ b.nama }}</td><td>{{ b.stok }}</td></tr>{% endfor %}</table>
+{% else %}<p>Tidak ada.</p>{% endif %}</div>
+{% endblock %}

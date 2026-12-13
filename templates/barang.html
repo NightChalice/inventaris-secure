@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Data Barang</h2>
+{% if session.role == 'ADMIN' %}<p><a class="btn" href="{{ url_for('barang_tambah') }}">+ Tambah Barang</a></p>{% endif %}
+<div class="card" style="overflow-x:auto"><table>
+<tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Harga</th>{% if session.role == 'ADMIN' %}<th>Aksi</th>{% endif %}</tr>
+{% for b in rows %}<tr><td>{{ b.kode }}</td><td>{{ b.nama }}</td><td>{{ b.kategori }}</td><td>{{ b.stok }}</td><td>{{ b.harga }}</td>
+{% if session.role == 'ADMIN' %}<td><a class="btn" href="{{ url_for('barang_ubah', bid=b.id) }}">Ubah</a>
+<form class="inline" method="post" action="{{ url_for('barang_hapus', bid=b.id) }}" onsubmit="return confirm('Hapus barang ini?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="danger">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="6">Belum ada data.</td></tr>{% endfor %}</table></div>
+{% endblock %}

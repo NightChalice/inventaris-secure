@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ 'Ubah' if b else 'Tambah' }} Barang</h2>
+<div class="card"><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Kode</label><input name="kode" value="{{ b.kode if b else '' }}" required>
+<label>Nama</label><input name="nama" value="{{ b.nama if b else '' }}" required>
+<label>Kategori</label><input name="kategori" value="{{ b.kategori if b else '' }}">
+<label>Stok</label><input name="stok" type="number" min="0" value="{{ b.stok if b else 0 }}" required>
+<label>Harga</label><input name="harga" type="number" min="0" value="{{ b.harga if b else 0 }}" required>
+<button>Simpan</button> <a class="btn danger" href="{{ url_for('barang_list') }}">Batal</a>
+</form></div>{% endblock %}

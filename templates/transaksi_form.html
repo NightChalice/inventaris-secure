@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>Catat Transaksi Stok</h2>
+<div class="card"><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Barang</label><select name="barang_id">{% for b in barang %}<option value="{{ b.id }}">{{ b.kode }} - {{ b.nama }} (stok {{ b.stok }})</option>{% endfor %}</select>
+<label>Jenis</label><select name="jenis"><option>MASUK</option><option>KELUAR</option></select>
+<label>Jumlah</label><input name="jumlah" type="number" min="1" required>
+<button>Simpan</button> <a class="btn danger" href="{{ url_for('transaksi_list') }}">Batal</a>
+</form></div>{% endblock %}

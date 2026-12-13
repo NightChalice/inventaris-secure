@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Riwayat Transaksi</h2>
+{% if session.role == 'ADMIN' %}<p><a class="btn" href="{{ url_for('transaksi_tambah') }}">+ Catat Transaksi</a></p>{% endif %}
+<div class="card" style="overflow-x:auto"><table>
+<tr><th>Waktu</th><th>Barang</th><th>Jenis</th><th>Jumlah</th><th>Oleh</th></tr>
+{% for t in rows %}<tr><td>{{ t.waktu }}</td><td>{{ t.nama }}</td><td>{{ t.jenis }}</td><td>{{ t.jumlah }}</td><td>{{ t.oleh }}</td></tr>
+{% else %}<tr><td colspan="5">Belum ada transaksi.</td></tr>{% endfor %}</table></div>
+{% endblock %}

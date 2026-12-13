@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Inventaris{% endblock %}</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#222}
+nav{background:#1f3a5f;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none}nav .sp{flex:1}
+main{max-width:900px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0002}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+input,select{padding:8px;width:100%;box-sizing:border-box;margin:4px 0 12px}
+button,.btn{background:#1f3a5f;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.danger{background:#b3261e}.flash{background:#ffe3e0;padding:10px;border-radius:6px;margin-bottom:12px}
+.badge{background:#e0e7ef;padding:2px 8px;border-radius:10px;font-size:12px}
+form.inline{display:inline}
+</style></head><body>
+{% if session.username %}
+<nav><b>Inventaris</b>
+<a href="{{ url_for('dashboard') }}">Dashboard</a>
+<a href="{{ url_for('barang_list') }}">Barang</a>
+<a href="{{ url_for('transaksi_list') }}">Transaksi</a>
+{% if session.role == 'ADMIN' %}<a href="{{ url_for('admin_panel') }}">Admin</a>{% endif %}
+<span class="sp"></span>
+<span>{{ session.username }} <span class="badge">{{ session.role }}</span></span>
+<form class="inline" method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Logout</button></form>
+</nav>{% endif %}
+<main>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

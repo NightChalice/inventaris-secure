@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>Panel Admin</h2>
+<div class="card"><h3>Pengguna</h3><table><tr><th>ID</th><th>Username</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>{% endfor %}</table></div>
+<div class="card" style="overflow-x:auto"><h3>Audit Log (30 terakhir)</h3><table><tr><th>Waktu</th><th>User</th><th>Aksi</th></tr>
+{% for l in logs %}<tr><td>{{ l.waktu }}</td><td>{{ l.username }}</td><td>{{ l.aksi }}</td></tr>{% endfor %}</table></div>
+{% endblock %}
